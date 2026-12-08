@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefexamen Natuurwetenschappen 4 EMT</title>
+<style>
+:root{--bg:#eef4f1;--card:#fff;--ink:#1f2328;--muted:#5d646e;--line:#d8e2dc;--acc:#2c7a5b;--acc-ink:#fff;--soft:#e1f0e8;
+--ok:#1d7a46;--okbg:#e7f4ec;--bad:#b42318;--badbg:#fdecea;--nvt:#6b6f76;--nvtbg:#eef0f2;
+--grid:#c9d4cf;--eq:#c0392b;--pm:#2e8b57;--pt:#1f5fa8;--land:#f3efe2}
+@media (prefers-color-scheme:dark){:root{--bg:#131816;--card:#1e2421;--ink:#ecebe7;--muted:#a3aca7;--line:#333c37;--acc:#6cc79f;--acc-ink:#0e1a14;--soft:#1f3329;
+--ok:#4cc38a;--okbg:#16342a;--bad:#f2786c;--badbg:#3b1d1b;--nvt:#a3a7ae;--nvtbg:#2a2d31;
+--grid:#3d4843;--eq:#f2786c;--pm:#6cc79f;--pt:#7fb2ef;--land:#2a2a22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{font-size:1.15rem;margin:0}
+header span{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 8px;font-size:1.4rem}
+p{margin:.4em 0 .8em}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+ul.topics{margin:.3em 0 1em;padding-left:1.2em}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc);background:var(--soft);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.qtext{font-size:1.05rem}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice.sel .k{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.numrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.numrow input{font:inherit;max-width:200px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.numrow input:focus{outline:none;border-color:var(--acc)}
+.box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.95rem}
+.bron{margin:0 0 12px;font-size:.88rem;overflow-x:auto}
+.bron .bt{font-weight:700;color:var(--acc);margin-bottom:6px}
+table.bt2{border-collapse:collapse;width:100%;margin:4px 0 6px}
+table.bt2 th,table.bt2 td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;hyphens:auto;overflow-wrap:anywhere}
+table.bt2 th{background:var(--soft)}
+.cols{columns:2;column-gap:14px}
+@media (max-width:480px){.cols{columns:1}.bron{font-size:.8rem}table.bt2 th,table.bt2 td{padding:3px 4px}}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+.nvtbtn{margin-top:12px;width:100%;text-align:left;border-style:dashed;color:var(--muted);font-size:.92rem;padding:10px 12px}
+.nvtbtn.sel{border-style:solid;border-color:var(--nvt);background:var(--nvtbg);color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 4px}
+svg.fig text{font:600 12px system-ui,sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;padding:0;font-size:.8rem;border-radius:8px}
+.dots button.dans{background:var(--soft);border-color:var(--acc)}
+.dots button.nv{background:var(--nvtbg);border-color:var(--nvt)}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{border-left:4px solid var(--line);margin-top:14px}
+.rev.ok{border-left-color:var(--ok)}
+.rev.bad{border-left-color:var(--bad)}
+.rev.nv{border-left-color:var(--nvt)}
+.verd{font-weight:700}
+.ok .verd{color:var(--ok)}
+.bad .verd{color:var(--bad)}
+.nv .verd{color:var(--nvt)}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem;background:var(--bg)}
+.rev.ok .ans.mine{background:var(--okbg)}
+.rev.bad .ans.mine{background:var(--badbg)}
+.rev.nv .ans.mine{background:var(--nvtbg)}
+.ans.right{background:var(--okbg)}
+.uitleg{margin-top:10px;font-size:.93rem;color:var(--muted)}
+.hist{font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Proefexamen Natuurwetenschappen</h1><span>4 EMT</span></header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* ===== Instellingen ===== */
+const NTFY_TOPIC = 'nw4emt-f972whqgnf';   // uitslagen gaan naar https://ntfy.sh/<topic>
+const KEY = 'nw4_';                          // voorvoegsel voor de opslag in de browser
+const TOPICS = {
+  A:'Homeostase', B:'Positieve en negatieve feedback', C:'Waterhuishouding', D:'Chemische en fysische verschijnselen',
+  E:'Formules: index en coëfficiënt', F:'Analyse, synthese en massabehoud', G:'Reactievergelijkingen in evenwicht'
+};
+const QUOTA = {A:4, B:4, C:3, D:3, E:4, F:3, G:4};   // 25 vragen
+const NVT = 'nvt';
+
+/* ===== Hulpfuncties ===== */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickN = (a,n) => shuffle(a).slice(0,n);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => String(s).replace(/<\/?(br|div|p|li|ul|ol|table|tr|td|th)\b[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+
+function mc(text, correct, wrong, uitleg, svg, n=3){
+  const w=[...new Set(wrong)].filter(x=>x!==correct);
+  const ch=shuffle([correct,...pickN(w,n)]);
+  return {type:'mc', text, choices:ch, correct:ch.indexOf(correct), uitleg, svg};
+}
+function fixed(text, choices, correctIdx, uitleg, svg){ return {type:'mc', text, choices, correct:correctIdx, uitleg, svg}; }
+const tf = (text, truth, uitleg) => fixed('<b>Waar of onwaar?</b> '+text, ['Waar','Onwaar'], truth?0:1, uitleg);
+function num(text, answer, unit, uitleg){ return {type:'num', text, answer, unit, uitleg}; }
+
+/* ===== Bronnen ===== */
+const bron = (titel, html) => `<div class="box bron"><div class="bt">Bron: ${titel}</div>${html}</div>`;
+const tab = (kop, rijen) => `<table class="bt2"><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const kz = x => String(x).replace('.',',');
+const ul = a => `<ul style="margin:0;padding-left:1.2em">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+/* ===== Formules en reactievergelijkingen ===== */
+const sub = f => f.replace(/(\d+)/g,'<sub>$1</sub>');
+const atomList = f => { const a=[]; for(const m of f.matchAll(/([A-Z][a-z]?)(\d*)/g)) for(let i=0;i<(m[2]?+m[2]:1);i++) a.push(m[1]); return a; };
+const parseF = f => { const m={}; atomList(f).forEach(e=>m[e]=(m[e]||0)+1); return m; };
+const parseEq = s => { const side=t=>t.split('+').map(x=>{ const m=x.match(/^(\d*)([A-Z].*)$/); return [m[1]?+m[1]:1, m[2]]; }); const [l,r]=s.split('>'); return {s, r:side(l), p:side(r)}; };
+const countSide = sd => { const m={}; sd.forEach(([c,f])=>{ const a=parseF(f); for(const e in a) m[e]=(m[e]||0)+c*a[e]; }); return m; };
+const isBalanced = eq => { const a=countSide(eq.r), b=countSide(eq.p); return [...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>a[k]===b[k]); };
+function eqHtml(eq, opt={}){
+  let k=0;
+  const side = sd => sd.map(([c,f])=>{ const i=k++;
+    const cc = opt.blank===i ? '<b>…</b>&nbsp;' : opt.blanks ? '…&nbsp;' : (c>1 ? c+'&nbsp;' : '');
+    return cc+sub(f); }).join(' + ');
+  const L=side(opt.co?opt.co.r:eq.r), R=side(opt.co?opt.co.p:eq.p);
+  return `<span style="white-space:nowrap">${L}</span> → <span style="white-space:nowrap">${R}</span>`;
+}
+const withCo = (eq, co) => { let k=0; const m=sd=>sd.map(([c,f])=>[co[k++],f]); return {s:eq.s, r:m(eq.r), p:m(eq.p)}; };
+const coList = eq => [...eq.r,...eq.p].map(x=>x[0]);
+const EQS = ['H2+Cl2>2HCl','4K+O2>2K2O','C+O2>CO2','CuO+2HCl>CuCl2+H2O','Al2O3+6K>3K2O+2Al','2Fe+3Cl2>2FeCl3',
+  'Fe2O3+3C>3CO+2Fe','2KClO3>2KCl+3O2','6HCl+2Al>2AlCl3+3H2','2Mg+O2>2MgO','N2+3H2>2NH3','2Ca+O2>2CaO','2H2O>2H2+O2',
+  '2Na+Cl2>2NaCl','4Al+3O2>2Al2O3','CH4+2O2>CO2+2H2O','2H2+O2>2H2O','2NH3>N2+3H2','2HgO>2Hg+O2','Zn+2HCl>ZnCl2+H2','2Cu+O2>2CuO','Mg+2HCl>MgCl2+H2'].map(parseEq);
+const MODELEQ = ['H2+Cl2>2HCl','2H2O>2H2+O2','2NH3>N2+3H2','2Mg+O2>2MgO','N2+3H2>2NH3','C+O2>CO2','2Ca+O2>2CaO','2HgO>2Hg+O2','2H2+O2>2H2O','2Na+Cl2>2NaCl'].map(parseEq);
+const soort = eq => eq.r.length===1&&eq.p.length>=2 ? 'Analyse' : eq.r.length>=2&&eq.p.length===1 ? 'Synthese' : null;
+const EL = {H:'waterstof',O:'zuurstof',N:'stikstof',Cl:'chloor',C:'koolstof',K:'kalium',Na:'natrium',Mg:'magnesium',Fe:'ijzer',Cu:'koper',Ca:'calcium',Al:'aluminium',S:'zwavel',P:'fosfor',Hg:'kwik',Zn:'zink'};
+const STAPPEN = bron('stappenplan reactievergelijkingen', `<ol style="margin:0;padding-left:1.2em">
+ <li>Tel per atoomsoort de atomen vóór de pijl (reagentia) en na de pijl (reactieproducten).</li>
+ <li>Zijn de aantallen overal gelijk, dan is de atoombalans in evenwicht.</li>
+ <li>Zijn ze verschillend? Begin bij de atoomsoort met de meeste atomen en zoek het kleinste gemeen veelvoud (kgv).</li>
+ <li>Het getal waarmee je vermenigvuldigt, wordt de coëfficiënt vóór die formule. Pas daarna ook de andere atoomsoorten in die formule aan.</li>
+ <li>Herhaal tot alle atoomsoorten in evenwicht zijn. Een coëfficiënt 1 schrijf je niet.</li></ol>`);
+
+/* modelvoorstelling (bolletjes) */
+const ACOL={H:['#ececec','#222'],O:['#d0453a','#fff'],N:['#3a5fc8','#fff'],Cl:['#3f9f4a','#fff'],C:['#333','#fff'],Mg:['#9aa3ab','#111'],Ca:['#cfc6ae','#111'],Na:['#8e5bb5','#fff'],Hg:['#bfc5cc','#111']};
+const rA = e => e==='H'?10:14;
+function molSvg(f,x,y){
+  let a=atomList(f);
+  if(a.length===3){ const n={}; a.forEach(e=>n[e]=(n[e]||0)+1); const u=a.find(e=>n[e]===1); if(u){ const o=a.filter(e=>e!==u); a=[o[0],u,o[1]]; } }
+  let s='', cx=x;
+  a.forEach((e,i)=>{ const r=rA(e); cx += i ? (rA(a[i-1])+r)*0.8 : r; const [fill,ink]=ACOL[e]||['#999','#111'];
+    s+=`<circle cx="${cx}" cy="${y}" r="${r}" fill="${fill}" stroke="#555"/><text x="${cx}" y="${y+4}" text-anchor="middle" fill="${ink}" style="font-size:${r>10?11:9}px">${e}</text>`; });
+  return [s, cx+rA(a[a.length-1])-x];
+}
+function modelSvg(eq){
+  let s='', x=6; const y=30;
+  const side = sd => sd.forEach(([c,f],j)=>{ if(j){ s+=`<text x="${x+7}" y="${y+6}" text-anchor="middle" fill="var(--ink)" style="font-size:18px">+</text>`; x+=18; }
+    for(let i=0;i<c;i++){ const [m,w]=molSvg(f,x,y); s+=m; x+=w+8; } });
+  side(eq.r);
+  s+=`<line x1="${x+2}" y1="${y}" x2="${x+30}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><polygon points="${x+30},${y-5} ${x+38},${y} ${x+30},${y+5}" fill="var(--ink)"/>`; x+=46;
+  side(eq.p);
+  return `<svg class="fig" style="max-width:${Math.min(520,x*1.2)}px" viewBox="0 0 ${x} 60" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* stoffen met formule */
+const STOF = [['water','H2O'],['koolstofdioxide','CO2'],['natriumchloride','NaCl'],['kaliumsulfaat','K2SO4'],['zwavelzuur','H2SO4'],['ammoniak','NH3'],
+  ['glucose','C6H12O6'],['calciumcarbonaat','CaCO3'],['aluminiumoxide','Al2O3'],['ijzer(III)chloride','FeCl3'],['methaan','CH4'],['kaliumchloraat','KClO3']];
+const stofBron = (must) => { const rows=shuffle([must,...pickN(STOF.filter(s=>s!==must),5)]); return bron('stoffen en hun formule', tab(['Stof','Formule'], rows.map(s=>[s[0],sub(s[1])]))); };
+
+/* ===== Thema 1: biologische feedback ===== */
+const WIEBENIK = [
+  ['Bloeddruk','Mijn ideale waarde bij volwassenen is ongeveer 120 op 80 mm kwikdruk. Boven 160 op 95 ben ik te hoog: dan dreigen een beroerte of een hartinfarct. Onder 90 op 60 ben ik te laag en kun je flauwvallen.'],
+  ['Zoutgehalte','Zak ik onder 135 mmol/l, dan moet je opletten. Je wordt slaperig, krijgt hoofdpijn of raakt verward. Een zakje chips of een sportdrank helpt vaak.'],
+  ['Zuurtegraad (pH)','Mijn waarde ligt tussen 7,3 en 7,4, ongeveer zoals die van water. In het zwembad word ik ook vaak gemeten. Is mijn waarde te hoog of te laag, dan ligt de oorzaak vaak bij de nieren of de longen.'],
+  ['Vochtgehalte','Word ik te laag, dan krijg je zin om te drinken. Een langdurig tekort kan leiden tot blaasontsteking en nierproblemen. Word ik te hoog, dan wordt je bloed te sterk verdund.']];
+const FACTOR_JA = ['lichaamstemperatuur','zoutgehalte van het bloed','zuurtegraad van het bloed','suikergehalte in het bloed','bloeddruk','watergehalte in het lichaam'];
+const FACTOR_NEE = ['lichaamsmassa','waarnemen van pijn','tastzin'];
+const FACTORBRON = () => bron('lichaamsfactoren', `<div class="cols">${shuffle([...FACTOR_JA,...FACTOR_NEE]).map(x=>`<div>• ${x}</div>`).join('')}</div>`);
+const BEVALBRON = bron('de bevalling', 'Na ongeveer 40 weken zwangerschap duwt het hoofdje van de baby tegen de baarmoederhals. Daardoor maakt het lichaam hormonen die weeën veroorzaken. Tijdens de bevalling stijgt de hoeveelheid van die hormonen steeds meer, zodat de weeën krachtiger worden. Krachtigere weeën zorgen weer voor nog meer hormonen … tot de baby geboren is.');
+const THERMOBRON = bron('de thermostaat', 'In de woonkamer staat de thermostaat op 20 °C. Daalt de temperatuur onder 20 °C, dan stuurt de thermostaat een signaal naar de verwarmingsketel en die begint te verwarmen. Is de kamer weer 20 °C, dan stopt het signaal en gaat de verwarming uit.');
+const FESTBRON = bron('een muziekfestival', 'Een festival werkt het best met een goed aantal bezoekers. Komen er te weinig mensen, dan is er weinig sfeer: de organisatie maakt dan extra reclame en verlaagt de ticketprijs. Staan er te veel mensen op één plaats op het terrein, dan wordt het onveilig: de organisatie sluit de toegang tot die plaats tijdelijk af en stuurt bezoekers naar een ander podium.');
+const SCEN = [
+  ['Na het lopen stijgt je lichaamstemperatuur. Je begint te zweten, waardoor je temperatuur daalt tot ze weer normaal is.','Negatief','De verandering (te warm) wordt tegengewerkt tot de normale waarde terug is.'],
+  ['Na een maaltijd stijgt het glucosegehalte in je bloed. De alvleesklier maakt insuline en het glucosegehalte daalt weer naar de normale waarde.','Negatief','De stijging van het glucosegehalte wordt tegengewerkt.'],
+  ['Het hoofdje van de baby drukt op de baarmoederhals. Er komen hormonen vrij, de weeën worden sterker en daardoor komen er nog meer hormonen vrij … tot de baby geboren is.','Positief','De verandering wordt steeds versterkt tot ze verdwijnt (de geboorte).'],
+  ['Je hebt lang niet gedronken. Je krijgt dorst, je drinkt en het watergehalte in je lichaam wordt weer normaal.','Negatief','Het watertekort wordt tegengewerkt.'],
+  ['De kamertemperatuur zakt onder 20 °C. De thermostaat zet de verwarming aan tot het weer 20 °C is.','Negatief','De daling van de temperatuur wordt tegengewerkt.'],
+  ['Op het festival komen te weinig bezoekers. De organisatie maakt extra reclame en er komen weer meer mensen.','Negatief','Het te lage aantal bezoekers wordt tegengewerkt.'],
+  ['Je zit in een koude wind. Je krijgt kippenvel en begint te rillen, waardoor je lichaamstemperatuur weer stijgt naar normaal.','Negatief','De daling van de lichaamstemperatuur wordt tegengewerkt.']];
+const SLAAPBRON = bron('twee leerlingen en hun slaaphormoon', tab(['','Leerling 1','Leerling 2'],[
+  ['Slaaphormoon om 00.30 u','veel','weinig'],['00.30 u (in bed)','slaapt diep','ligt wakker'],['Slaaphormoon om 09.00 u','veel','weinig'],['09.00 u (in de klas)','valt in slaap','let goed op']]));
+const ORGAANBRON = bron('cel, orgaan en stelsel', 'Een <b>cel</b> is de kleinste bouwsteen van je lichaam. Een <b>orgaan</b> is een lichaamsdeel met een eigen taak, opgebouwd uit verschillende weefsels (bv. de maag). Een <b>stelsel</b> is een groep organen die samenwerken (bv. het spijsverteringsstelsel). Een arm of het hoofd zijn lichaamsdelen die uit veel verschillende organen en weefsels bestaan.');
+const INSBRON = bron('insuline', 'Insuline wordt gemaakt in de alvleesklier. Het komt in het bloed terecht en wordt zo door het hele lichaam vervoerd. In de lever en in de spieren zorgt insuline ervoor dat glucose uit het bloed opgenomen wordt. Daardoor daalt het glucosegehalte in het bloed.');
+
+/* ===== Waterhuishouding ===== */
+const SAMENBRON = bron('samenstelling van het menselijk lichaam', tab(['Stof','Deel van je lichaamsmassa'],[['water','65 %'],['eiwitten (proteïnen)','16 %'],['vetten','16 %'],['mineralen en andere stoffen','3 %']]));
+const GLASBRON = bron('hoeveel moet je drinken?', 'Een gezonde volwassene drinkt best ongeveer <b>6 glazen water per dag</b>. Dat is samen <b>1,5 liter</b>. Alle glazen zijn even groot.');
+const URINE = [['lichtgeel, bijna kleurloos','veel'],['geel','voldoende'],['donkergeel tot oranje','te weinig'],['bruin','veel te weinig']];
+const URINEBRON = bron('kleur van de urine', tab(['Kleur van de urine','Je drinkt …'], URINE));
+const FUNCTIES = ['bevochtigen (ogen, slijmvliezen)','de temperatuur regelen','voedsel helpen omzetten in energie','bijdragen aan de vertering','een gezonde huid'];
+const FUNCBRON = bron('functies van water in het lichaam', ul(FUNCTIES));
+const TEKORTBRON = bron('drie waarnemingen bij een fietser na een warme rit', ul(['Als je in de huid van de hand knijpt, blijft de huidplooi rechtop staan.','De fietser heeft veel dorst.','De urine van de fietser is donkergeel.']));
+
+/* ===== Thema 2: chemische reacties ===== */
+const CHEM = [['papier verbranden','Het papier wordt zwart en er komen rook en as vrij.'],['roesten van ijzer','Op een fietsketting die lang buiten stond, ontstaat een bruine, brokkelige laag.'],
+  ['zuur worden van melk','Melk die een week buiten de koelkast stond, ruikt zuur en wordt klonterig.'],['koekjes bakken','Het deeg wordt in de oven bruin en krokant en ruikt helemaal anders.'],
+  ['verbranding van benzine','In de motor verbrandt benzine. Uit de uitlaat komen uitlaatgassen.'],['bakpoeder met azijn','Je giet azijn bij bakpoeder. Het mengsel bruist: er ontstaat een gas.'],
+  ['kopersulfaat met natriumhydroxide','Je giet natriumhydroxide-oplossing bij blauwe kopersulfaatoplossing. Er ontstaat een lichtblauwe vaste stof.'],['javel op een gekleurd lapje','Je druppelt javel op een gekleurd lapje stof. De kleur verdwijnt.']];
+const FYS = [['verdampen van water','Een plas verdwijnt op een warme dag: het water wordt waterdamp.'],['hout in stukken zagen','Een plank wordt in stukken gezaagd. Het zaagsel is nog altijd hout.'],
+  ['smelten van ijs','Een ijsblokje wordt in je glas vloeibaar water.'],['vorming van een regenboog','Zonlicht valt door regendruppels en wordt in kleuren gesplitst.'],
+  ['koffiezetten','Heet water loopt door gemalen koffie en neemt smaak en kleur mee naar je kopje.'],['suiker oplossen in thee','De suiker is niet meer te zien, maar de thee smaakt zoet.'],['water bevriezen','Water in de diepvries wordt ijs.']];
+
+const BANK = {
+ A: [
+  ()=>{ const w=pick(WIEBENIK); return mc(`${bron('wie ben ik?', `<i>“${w[1]}”</i>`)}Welke lichaamswaarde wordt in de bron omschreven?`, w[0], WIEBENIK.map(x=>x[0]), `Dit is ${w[0].toLowerCase()}: let op de sleutelwoorden in de tekst. Alle vier zijn voorbeelden van homeostase.`); },
+  ()=>{ return pick([0,1])
+    ? mc(`${FACTORBRON()}Welke factor uit de bron wordt <b>niet</b> door homeostase in balans gehouden?`, pick(FACTOR_NEE), FACTOR_JA, 'Lichaamsmassa, waarnemen van pijn en tastzin worden niet door homeostase rond een vaste waarde gehouden. Temperatuur, zout, zuurtegraad, suiker, bloeddruk en water wel.')
+    : mc(`${FACTORBRON()}Welke factor uit de bron wordt <b>wel</b> door homeostase in balans gehouden?`, pick(FACTOR_JA), FACTOR_NEE, 'Homeostase houdt waarden zoals lichaamstemperatuur, zout-, suiker- en watergehalte, zuurtegraad en bloeddruk in balans. Lichaamsmassa, pijn en tastzin horen daar niet bij.'); },
+  ()=>{ const k=pick([0,1,2]); const s=[[rnd(165,185),rnd(96,110)],[rnd(112,132),rnd(72,84)],[rnd(80,88),rnd(50,58)]][k];
+    return fixed(`${bron('bloeddruk', 'Ideaal bij volwassenen: ongeveer 120 op 80 mm kwikdruk.<br>Te hoog: boven 160 op 95.<br>Te laag: onder 90 op 60.')}Bij een volwassene meet de dokter een bloeddruk van <b>${s[0]} op ${s[1]}</b>. Wat besluit je?`, ['Te hoog','Normaal','Te laag'], k, `${s[0]} op ${s[1]} is ${['hoger dan 160 op 95: te hoog','in de buurt van 120 op 80: normaal','lager dan 90 op 60: te laag'][k]}.`); },
+  ()=>{ return pick([0,1])
+    ? fixed(`${SLAAPBRON}Wat is nodig om goed te kunnen functioneren? De hoeveelheid slaaphormoon moet …`, ['altijd laag zijn','constant blijven','altijd hoog zijn','tussen bepaalde waarden liggen: ’s avonds veel en overdag weinig'], 3, 'Leerling 1 heeft overdag te veel slaaphormoon (slaapt in de klas), leerling 2 ’s nachts te weinig (ligt wakker). Goed is: ’s avonds veel, overdag weinig.')
+    : mc(`${SLAAPBRON}Hoe verloopt de aandacht in de klas bij een <b>grote</b> hoeveelheid slaaphormoon?`, 'Slecht: je valt in slaap.', ['Goed: je let goed op.','Er verandert niets aan je aandacht.','Je kunt ’s nachts niet slapen.'], 'Leerling 1 heeft om 9 u nog veel slaaphormoon en valt in de klas in slaap.'); },
+  ()=>{ return pick([0,1])
+    ? mc(`${INSBRON}Insuline is een hormoon. Welke omschrijving van een hormoon past bij de bron?`, 'Een chemische stof die via het bloed vervoerd wordt en een reactie in het lichaam veroorzaakt.', ['Een chemische stof die door de cellen heen sijpelt en veranderingen in het lichaam opmerkt.','Een chemische stof die door cellen gemaakt wordt en dan als afvalproduct wordt afgescheiden.','Een orgaan dat de waarden in het lichaam meet.'], 'Insuline wordt via het bloed vervoerd en zorgt in lever en spieren voor een reactie: dat is een hormoon.')
+    : mc(`${INSBRON}Wat gebeurt er met het glucosegehalte in het bloed door insuline?`, 'Het daalt.', ['Het stijgt.','Het blijft gelijk.','Het wordt omgezet in zout.'], 'Lever en spieren nemen glucose op uit het bloed, dus het glucosegehalte daalt.'); },
+  ()=>{ const ja=['hart','lever','alvleesklier','nier','maag'], nee=['arm','hoofd','rode bloedcel','ademhalingsstelsel'];
+    return pick([0,1]) ? mc(`${ORGAANBRON}Welk van deze is een <b>orgaan</b>?`, pick(ja), nee, 'Hart, lever, alvleesklier, nier en maag zijn organen. Een rode bloedcel is een cel, het ademhalingsstelsel is een stelsel, arm en hoofd zijn lichaamsdelen.')
+                      : mc(`${ORGAANBRON}Welk van deze is <b>geen</b> orgaan?`, pick(nee), ja, 'Een rode bloedcel is een cel, het ademhalingsstelsel is een stelsel en arm en hoofd zijn lichaamsdelen. Hart, lever, alvleesklier, nier en maag zijn organen.'); },
+  ()=>{ return pick([0,1])
+    ? mc(`${bron('na de looptraining', 'Wout loopt 5 km in de zon. Zijn lichaamstemperatuur stijgt plots.')}Hoe reageert zijn lichaam op die stijging?`, 'Hij begint te zweten.', ['Hij krijgt kippenvel en begint te rillen.','Zijn lichaam maakt meer slaaphormoon.','Hij moet minder plassen omdat zijn urine lichtgeel is.'], 'Zweet verdampt op de huid en koelt je af: de stijging wordt tegengewerkt.')
+    : mc(`${bron('aan de bushalte', 'Het vriest en er staat een koude wind. Je lichaamstemperatuur daalt.')}Hoe reageert je lichaam op die daling?`, 'Je krijgt kippenvel en begint te rillen.', ['Je begint te zweten.','Je lichaam maakt meer slaaphormoon.','Je krijgt dorst.'], 'Rillen maakt warmte in je spieren: de daling wordt tegengewerkt.'); },
+ ],
+ B: [
+  ()=>{ const v=pick([
+      [`Door de druk van het hoofdje tegen de baarmoederhals …`, 'worden hormonen geproduceerd', ['groeit de baarmoeder','versterkt de baarmoeder meteen de weeën','stopt de productie van hormonen'], 'De druk op de baarmoederhals zet de productie van hormonen in gang.'],
+      [`De weeën zorgen ervoor dat de productie van hormonen …`, 'versterkt wordt', ['tegengewerkt wordt','stopt','gelijk blijft'], 'Krachtigere weeën zorgen voor nog meer hormonen: de verandering wordt versterkt.'],
+      [`Welk feedbacksysteem beschrijft de bron?`, 'Positief feedbacksysteem', ['Negatief feedbacksysteem','Homeostase','Feedforward'], 'De verandering wordt steeds versterkt tot ze verdwijnt (de geboorte): positieve feedback.']]);
+    return mc(`${BEVALBRON}${v[0]}`, v[1], v[2], v[3]); },
+  ()=>{ const v=pick([
+      ['De daling van de kamertemperatuur wordt door de verwarming …', 'tegengewerkt', ['versterkt','niet beïnvloed'], 'De verwarming gaat aan en de temperatuur stijgt weer: de daling wordt tegengewerkt.'],
+      ['Het signaal dat de thermostaat bij 18 °C aan de verwarming geeft, is …', 'feedback', ['evaluatie','feedforward'], 'De thermostaat meet een afwijking en stuurt daarop bij: dat is feedback.'],
+      ['Hoe reageert de thermostaat wanneer de kamer 20 °C bereikt?', 'Hij stuurt geen signaal meer: de verwarming gaat uit.', ['Hij zet de verwarming hoger.','Hij zet de airco aan.'], 'De gewenste waarde is bereikt, dus het signaal stopt.'],
+      ['Welke lichaamswaarde wordt op een gelijkaardige manier geregeld?', 'de lichaamstemperatuur', ['de lichaamsmassa','de bevalling','de tastzin'], 'Net als de thermostaat houdt je lichaam de temperatuur rond een vaste waarde (negatieve feedback).']]);
+    return mc(`${THERMOBRON}${v[0]}`, v[1], v[2], v[3]); },
+  ()=>{ const s=pick(SCEN); return fixed(`${bron('een situatie', s[0])}Is dit een positief of een negatief feedbacksysteem?`, ['Positief feedbacksysteem','Negatief feedbacksysteem'], s[1]==='Positief'?0:1, s[2]); },
+  ()=>{ const v=pick([
+      ['Het te lage aantal festivalgangers wordt door de maatregelen …', 'tegengewerkt', ['versterkt','niet beïnvloed'], 'Door de reclame en de lagere prijs komen er weer meer mensen: de verandering wordt tegengewerkt.'],
+      ['De regeling van het aantal bezoekers is een voorbeeld van een …', 'negatief feedbacksysteem', ['positief feedbacksysteem','synthese'], 'Te weinig of te veel bezoekers wordt tegengewerkt: negatieve feedback.'],
+      ['Welke maatregel neemt de organisatie als er te veel mensen op één plaats staan?', 'De toegang tijdelijk afsluiten en mensen naar een ander podium sturen.', ['Extra reclame maken.','De ticketprijs verlagen.','Meer tickets verkopen.'], 'Zie de laatste zin van de bron: de drukte wordt verspreid.'],
+      ['Wat is het gevolg voor de beleving als er te weinig bezoekers zijn?', 'Er is weinig sfeer.', ['Het wordt onveilig.','Er is meer reclame.','De tickets worden duurder.'], 'De bron zegt: te weinig mensen geeft weinig sfeer.']]);
+    return mc(`${FESTBRON}${v[0]}`, v[1], v[2], v[3]); },
+  ()=>{ const k=pick([0,1]); const lus=[['Lus 1','waarde te hoog → reactie van het lichaam → de waarde <b>daalt</b> tot de verandering verdwenen is'],['Lus 2','waarde te hoog → reactie van het lichaam → de waarde <b>stijgt nog meer</b> tot de verandering verdwenen is']];
+    return fixed(`${bron('schema van twee feedbacklussen', ul(lus.map(l=>`<b>${l[0]}:</b> ${l[1]}`)))}Welk feedbacksysteem toont <b>${lus[k][0].toLowerCase()}</b>?`, ['Positief feedbacksysteem','Negatief feedbacksysteem'], k===0?1:0,
+      k===0?'De verandering wordt tegengewerkt (de waarde gaat terug): negatieve feedback, bv. de lichaamstemperatuur.':'De verandering wordt versterkt: positieve feedback, bv. de bevalling.'); },
+ ],
+ C: [
+  ()=>{ const m=pick([40,50,60,70,80]), w=Math.round(m*0.65*10)/10; return num(`${SAMENBRON}Lies weegt <b>${m} kg</b>. Hoeveel kilogram daarvan is water?`, w, 'kg', `65 % van ${m} kg = 0,65 × ${m} = ${kz(w)} kg.`); },
+  ()=>{ return pick([0,1])
+    ? (()=>{ const l=pick([1,2,2.5,3]); return num(`${GLASBRON}Hoeveel glazen heb je nodig voor <b>${kz(l)} liter</b> water?`, l*4, 'glazen', `Eén glas = 1,5 L : 6 = 0,25 L. ${kz(l)} L : 0,25 L = ${l*4} glazen.`); })()
+    : (()=>{ const n=pick([2,3,5,8,10]); return num(`${GLASBRON}Hoeveel liter water drink je met <b>${n} glazen</b>?`, n/4, 'L', `Eén glas = 1,5 L : 6 = 0,25 L. ${n} × 0,25 L = ${kz(n/4)} L.`); })(); },
+  ()=>{ const u=pick(URINE); const nm=pick(['Sander','Lotte','Yasmine','Tibo']); return mc(`${URINEBRON}De urine van ${nm} is <b>${u[0].split(',')[0]}</b>. Wat kun je besluiten?`, `${nm} drinkt ${u[1]}.`, URINE.map(x=>`${nm} drinkt ${x[1]}.`), `Volgens de tabel hoort ${u[0]} bij: je drinkt ${u[1]}.`); },
+  ()=>{ return mc(`${FUNCBRON}Welke van deze is <b>geen</b> functie van water volgens de bron?`, pick(['je botten harder maken','je spieren laten groeien','licht opvangen in je ogen']), FUNCTIES, 'Zoek in de lijst: elke functie die er niet in staat, is het juiste antwoord.'); },
+  ()=>{ return pick([0,1])
+    ? fixed(`${TEKORTBRON}Hoeveel van de drie waarnemingen zijn een gevolg van <b>te weinig vocht</b> in het lichaam?`, ['1','2','3','geen enkele'], 2, 'Alle drie: een huidplooi die blijft staan, dorst en donkere urine wijzen op een tekort aan vocht. Heldergele urine zou wél normaal zijn.')
+    : mc(`${bron('waterhuishouding', 'Heb je te weinig water in je lichaam, dan krijg je dorst. Je drinkt, en het watergehalte wordt weer normaal.')}Het gebrek aan water wordt door het lichaam …`, 'tegengewerkt: dit is negatieve feedback', ['versterkt: dit is positieve feedback','versterkt: dit is negatieve feedback','tegengewerkt: dit is positieve feedback'], 'Het tekort wordt tegengewerkt tot de normale waarde terug is: negatieve feedback. Het watergehalte hoort bij de homeostase.'); },
+ ],
+ D: [
+  ()=>{ const c=pick([0,1]); const it=pick(c?CHEM:FYS); return fixed(`${bron('waarneming', `<b>${cap(it[0])}</b>: ${it[1]}`)}Is dit een fysisch of een chemisch verschijnsel?`, ['Fysisch verschijnsel','Chemisch verschijnsel'], c,
+      c?'Er ontstaat een nieuwe stof (gas, neerslag, andere kleur, geur …): chemisch verschijnsel.':'Er ontstaat geen nieuwe stof, de stof verandert alleen van toestand, vorm of plaats: fysisch verschijnsel.'); },
+  ()=>{ const k=rnd(1,4); const lijst=shuffle([...pickN(CHEM,k),...pickN(FYS,5-k)]);
+    return num(`${bron('vijf verschijnselen', ul(lijst.map(x=>`<b>${x[0]}</b>: ${x[1]}`)))}Hoeveel van deze verschijnselen zijn <b>chemisch</b>?`, k, 'verschijnselen', `Chemisch: ${lijst.filter(x=>CHEM.includes(x)).map(x=>x[0]).join(', ')}. Daar ontstaat een nieuwe stof.`); },
+  ()=>{ return mc(`${bron('proef in de klas', tab(['Wat doe je?','Waarneming'],[['azijn bij bakpoeder gieten','het mengsel bruist, er ontstaat een gas'],['natriumhydroxide bij kopersulfaatoplossing gieten','er ontstaat een lichtblauwe vaste stof'],['javel op een gekleurd lapje druppelen','de kleur verdwijnt']]))}Welk besluit trek je uit deze proef?`,
+      'Bij een chemische reactie verdwijnen de oorspronkelijke stoffen en ontstaan er nieuwe stoffen.', ['De stoffen mengen alleen, er ontstaan geen nieuwe stoffen.','Bij een chemische reactie ontstaan er nieuwe atomen.','Bij een chemische reactie verdwijnen er atomen.'], 'Gas, een vaste stof en een kleurverandering tonen dat er nieuwe stoffen ontstaan door nieuwe atoomcombinaties.'); },
+  ()=>{ const eq=pick(MODELEQ); return mc(`${bron('modelvoorstelling van een reactie', modelSvg(eq))}Wat leer je uit deze modelvoorstelling?`, 'De atomen blijven dezelfde, maar ze vormen nieuwe combinaties (moleculen).',
+      ['Er ontstaan nieuwe atomen.','Er verdwijnen atomen.','De moleculen blijven dezelfde, ze verplaatsen alleen.'], 'Tel de bolletjes: links en rechts zijn er evenveel van elke soort. Alleen de combinaties (moleculen) veranderen.'); },
+ ],
+ E: [
+  ()=>{ const s=pick(STOF), a=parseF(s[1]), el=pick(Object.keys(a)), n=rnd(2,6);
+    return num(`${stofBron(s)}Hoeveel atomen <b>${el}</b> tel je in <b>${n} deeltjes ${s[0]}</b>?`, n*a[el], 'atomen', `${s[0]} = ${sub(s[1])}: ${a[el]} ${a[el]===1?'atoom':'atomen'} ${el} per deeltje. ${n} × ${a[el]} = ${n*a[el]}.`); },
+  ()=>{ const s=pick(STOF.filter(x=>atomList(x[1]).length<=12)), t=atomList(s[1]).length, n=rnd(2,4);
+    return num(`${stofBron(s)}Hoeveel atomen tel je <b>in totaal</b> in <b>${n} deeltjes ${s[0]}</b>?`, n*t, 'atomen', `${sub(s[1])} bevat ${t} atomen. ${n} × ${t} = ${n*t}.`); },
+  ()=>{ const s=pick(STOF), n=rnd(2,6), a=parseF(s[1]);
+    const maal=Object.keys(a).map(e=>e+(a[e]*n)).join('');
+    const wrong=[sub(s[1])+`<sub>${n}</sub>`, sub(maal), `${sub(s[1])}&nbsp;${n}`];
+    return mc(`${stofBron(s)}Wat is de juiste notatie voor <b>${n} deeltjes ${s[0]}</b>?`, `${n}&nbsp;${sub(s[1])}`, wrong, `Het aantal deeltjes schrijf je als coëfficiënt vóór de formule: ${n} ${sub(s[1])}. De indexen in de formule blijven gelijk.`); },
+  ()=>{ const s=pick(STOF), n=rnd(2,5); const idx=atomList(s[1]); const m=s[1].match(/[A-Z][a-z]?(\d+)/);
+    const vraagCo = !m || pick([0,1]);
+    const notatie=bron('notatie', `<div style="font-size:1.6rem;text-align:center">${n}&nbsp;${sub(s[1])}</div><div class="small muted" style="text-align:center">(${s[0]})</div>`);
+    return vraagCo
+      ? mc(`${notatie}Wat betekent het getal <b>${n}</b> vooraan?`, 'het aantal deeltjes (moleculen): de coëfficiënt', ['het aantal atomen van één soort in één deeltje: de index','het aantal atoomsoorten in de stof','het totaal aantal atomen'], `${n} staat vóór de formule: het is de coëfficiënt en geeft het aantal deeltjes.`)
+      : mc(`${notatie}Wat betekent het kleine getal <b>${m[1]}</b> in de formule?`, 'het aantal atomen van die soort in één deeltje: de index', ['het aantal deeltjes (moleculen): de coëfficiënt','het aantal atoomsoorten in de stof','het totaal aantal atomen'], `${m[1]} staat rechtsonder het symbool: het is de index en geeft het aantal atomen van die soort in één deeltje.`); },
+  ()=>{ const s=pick(STOF), k=Object.keys(parseF(s[1])).length; return num(`${stofBron(s)}Uit hoeveel verschillende <b>atoomsoorten</b> bestaat ${s[0]}?`, k, 'atoomsoorten', `${sub(s[1])} bevat ${Object.keys(parseF(s[1])).join(', ')}: ${k} atoomsoorten.`); },
+ ],
+ F: [
+  ()=>{ const eq=pick(MODELEQ.filter(soort)), t=soort(eq); return fixed(`${bron('modelvoorstelling', modelSvg(eq))}Is deze reactie een analyse of een synthese?`, ['Analyse','Synthese'], t==='Analyse'?0:1,
+      t==='Analyse'?'Eén stof wordt omgezet in twee of meer stoffen: AB → A + B, dus analyse.':'Twee of meer stoffen worden omgezet in één nieuwe stof: A + B → AB, dus synthese.'); },
+  ()=>{ const eq=pick(EQS.filter(soort)), t=soort(eq); return fixed(`${bron('reactievergelijking', `<div style="font-size:1.15rem">${eqHtml(eq)}</div>`)}Is deze reactie een analyse of een synthese?`, ['Analyse','Synthese'], t==='Analyse'?0:1,
+      t==='Analyse'?`Links staat één stof, rechts ${eq.p.length} stoffen: analyse (AB → A + B).`:`Links staan ${eq.r.length} stoffen, rechts één stof: synthese (A + B → AB).`); },
+  ()=>{ if(pick([0,1])){ const a=pick([3,6,12,24]), b=a*2/3;
+      return num(`${bron('proef in een gesloten buis', `In een <b>gesloten</b> glazen buis laat je magnesium reageren met zuurstofgas. Alles reageert en er ontstaat magnesiumoxide.`+tab(['Stof','Massa'],[['magnesium',`${a} g`],['zuurstofgas',`${b} g`],['magnesiumoxide','?']]))}Hoeveel gram magnesiumoxide ontstaat er?`, a+b, 'g', `In een gesloten ruimte is de massa na de reactie gelijk aan de massa ervoor: ${a} g + ${b} g = ${a+b} g.`); }
+    const k=rnd(1,5); return num(`${bron('ontleding van water in een gesloten toestel', 'Water wordt in een <b>gesloten</b> toestel ontleed in waterstofgas en zuurstofgas.'+tab(['Stof','Massa'],[['water',`${9*k} g`],['waterstofgas',`${k} g`],['zuurstofgas','?']]))}Hoeveel gram zuurstofgas ontstaat er?`, 8*k, 'g', `De massa blijft gelijk: ${9*k} g − ${k} g = ${8*k} g.`); },
+  ()=>{ const v=rnd(1500,1800)/10, d=rnd(8,25)/10, na=Math.round((v-d)*10)/10;
+    const src=bron('bakpoeder en azijn in een open beker', 'Je zet een <b>open</b> beker met bakpoeder en een buisje azijn op een weegschaal. Je giet de azijn bij het bakpoeder: het mengsel bruist.'+tab(['Moment','Massa op de weegschaal'],[['vóór de reactie',`${kz(v)} g`],['na de reactie',`${kz(na)} g`]]));
+    return pick([0,1])
+      ? mc(`${src}Waarom is de massa na de reactie kleiner?`, 'Er is een gas ontstaan dat uit de open beker ontsnapt is.', ['Bij een chemische reactie verdwijnen atomen.','De reactieproducten zijn altijd lichter dan de reagentia.','Het bakpoeder is opgelost en weegt daardoor niets meer.'], 'Atomen verdwijnen niet. In een open beker ontsnapt het gas, daarom weegt de weegschaal minder. In een gesloten ruimte blijft de massa gelijk.')
+      : num(`${src}Hoeveel gram gas is er ontsnapt?`, d, 'g', `${kz(v)} g − ${kz(na)} g = ${kz(d)} g. Dat gas is uit de open beker ontsnapt.`); },
+  ()=>{ const eq=parseEq('2H2O>2H2+O2'); return pick([0,1])
+    ? num(`${bron('ontleding van water', modelSvg(eq))}Hoeveel moleculen water heb je minstens nodig om <b>één molecule zuurstofgas</b> te maken?`, 2, 'moleculen', 'Eén molecule water heeft maar één atoom O. Voor O₂ heb je twee atomen O nodig, dus twee moleculen water.')
+    : num(`${bron('ontleding van water', modelSvg(eq))}Twee moleculen water worden ontleed. Hoeveel moleculen <b>waterstofgas</b> ontstaan er?`, 2, 'moleculen', 'Twee moleculen water hebben samen 4 atomen H. Daarmee maak je 2 moleculen H₂.'); },
+ ],
+ G: [
+  ()=>{ const eq=pick(EQS), co=coList(eq), i=rnd(0,co.length-1);
+    return num(`${STAPPEN}Welk getal moet op de puntjes staan zodat de atoombalans in evenwicht is?<div style="font-size:1.15rem;margin-top:6px">${eqHtml(eq,{blank:i})}</div>`, co[i], '', `De juiste vergelijking is ${eqHtml(eq)}. Er hoort dus ${co[i]} op de puntjes${co[i]===1?' (een 1 schrijf je meestal niet)':''}.`); },
+  ()=>{ const eq=pick(EQS), co=coList(eq); const wrong=new Set();
+    for(let t=0;t<60&&wrong.size<3;t++){ const c=[...co]; const i=rnd(0,c.length-1); c[i]=Math.max(1,c[i]+pick([-1,1,2])); const e2=withCo(eq,c); if(!isBalanced(e2)) wrong.add(eqHtml(e2)); }
+    return mc(`${STAPPEN}Welke reactievergelijking is <b>in evenwicht</b>?`, eqHtml(eq), [...wrong], `Alleen ${eqHtml(eq)} heeft links en rechts evenveel atomen van elke soort.`); },
+  ()=>{ const eq=pick(EQS), side=pick(['r','p']), cnt=countSide(eq[side]), el=pick(Object.keys(cnt));
+    return num(`${bron('reactievergelijking', `<div style="font-size:1.15rem">${eqHtml(eq)}</div>`)}Hoeveel atomen <b>${el}</b> (${EL[el]}) staan er <b>${side==='r'?'vóór':'na'}</b> de pijl?`, cnt[el], 'atomen',
+      `Tel coëfficiënt × index: ${eq[side].filter(([,f])=>parseF(f)[el]).map(([c,f])=>`${c} × ${parseF(f)[el]}`).join(' + ')} = ${cnt[el]}. Na het in evenwicht brengen is dit links en rechts hetzelfde.`); },
+  ()=>{ const eq=pick(EQS), co=coList(eq); const wrong=new Set();
+    for(let t=0;t<60&&wrong.size<3;t++){ const c=[...co]; const i=rnd(0,c.length-1); c[i]=Math.max(1,c[i]+pick([-1,1,2])); if(!isBalanced(withCo(eq,c))) wrong.add(c.join(' – ')); }
+    return mc(`${STAPPEN}Welke coëfficiënten horen op de puntjes?<div style="font-size:1.15rem;margin-top:6px">${eqHtml(eq,{blanks:true})}</div>`, co.join(' – '), [...wrong], `Juist: ${eqHtml(eq)}, dus ${co.join(' – ')} (een 1 schrijf je meestal niet).`); },
+  ()=>{ const eq=pick(EQS), ok=pick([0,1]); let e2=eq;
+    if(!ok){ for(let t=0;t<60;t++){ const c=coList(eq); const i=rnd(0,c.length-1); c[i]=Math.max(1,c[i]+pick([-1,1])); const x=withCo(eq,c); if(!isBalanced(x)){ e2=x; break; } } }
+    const okk=isBalanced(e2);
+    return fixed(`${STAPPEN}Is de atoombalans van deze reactievergelijking in evenwicht?<div style="font-size:1.15rem;margin-top:6px">${eqHtml(e2)}</div>`, ['Ja','Nee'], okk?0:1, okk?'Links en rechts staan evenveel atomen van elke soort.':`Niet in evenwicht. Juist is: ${eqHtml(eq)}.`); },
+ ],
+};
+
+/* ===== Examen opbouwen ===== */
+function buildExam(){
+  const qs=[];
+  for(const t of Object.keys(QUOTA)){
+    shuffle(BANK[t].map((_,i)=>i)).slice(0,QUOTA[t]).forEach(i=>{
+      let q, tries=0;
+      do { q=BANK[t][i](); tries++; } while(tries<15 && qs.some(o=>plain(o.text)===plain(q.text) && (o.svg||'')===(q.svg||'')));
+      q.topic=t; q.gid=t+i; qs.push(q); });
+  }
+  return qs;
+}
+const parseNum = s => { if(s==null) return NaN; const t=String(s).replace(/[\s\u00a0]/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[a-z’']+$/i,''); return /^[-+]?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN; };
+const isAnswered = a => a!=null && !(typeof a==='string' && !a.trim());
+function isCorrect(q,a){ if(a===NVT||!isAnswered(a)) return false; if(q.type==='mc') return a===q.correct; return Math.abs(parseNum(a)-q.answer)<1e-6; }
+const fmtAnswer = (q,a) => !isAnswered(a)?'—':a===NVT?'Niet van toepassing':q.type==='mc'?esc(plain(q.choices[a])):esc(a)+' '+q.unit;
+const fmtCorrect = q => q.type==='mc'?esc(plain(q.choices[q.correct])):String(q.answer).replace('.',',')+' '+q.unit;
+const plainQ = q => { const d=document.createElement('div'); d.innerHTML=q.text; d.querySelectorAll('.bron').forEach(b=>b.remove()); return plain(d.innerHTML).slice(0,120); };
+
+/* ===== Opslag ===== */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+let S = store.get('state', null);
+const save = () => store.set('state', S);
+
+/* ===== Uitslag doorsturen (ntfy) ===== */
+async function flushResults(){
+  const q=store.get('outbox',[]); if(!q.length) return;
+  const rest=[];
+  for(const msg of q){
+    try{ const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(msg)}); if(!r.ok) rest.push(msg); }
+    catch(e){ rest.push(msg); }
+  }
+  store.set('outbox',rest);
+  const el=document.getElementById('sendstate');
+  if(el) el.textContent = rest.length ? 'Uitslag nog niet doorgestuurd (geen verbinding?). Dat wordt later opnieuw geprobeerd.' : 'Uitslag doorgestuurd.';
+}
+function queueResult(){
+  const r=S.result;
+  const per=Object.keys(TOPICS).map(t=>`${TOPICS[t]}: ${r.per[t][0]}/${r.per[t][1]}${r.per[t][2]?` (+${r.per[t][2]} n.v.t.)`:''}`).join('\n');
+  const fout=[], nvt=[];
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT) nvt.push(`V${i+1} (${TOPICS[q.topic]}): ${plainQ(q)}`);
+    else if(!isCorrect(q,a)) fout.push(`V${i+1}: ${plainQ(q)}\n   gaf: ${isAnswered(a)?plain(fmtAnswer(q,a)):'niets'} — juist: ${plain(fmtCorrect(q))}`); });
+  const msg={topic:NTFY_TOPIC,
+    title:`Natuurwetenschappen 4 EMT: ${r.score}/${r.counted} (${r.pct}%)${r.nvt?` · ${r.nvt} n.v.t.`:''}`,
+    message:(`${new Date(r.end).toLocaleString('nl-BE')} · duur ${r.min} min\n\n${per}`+
+      (nvt.length?`\n\nNiet van toepassing (telt niet mee):\n${nvt.join('\n')}`:'')+
+      (fout.length?`\n\nFout:\n${fout.join('\n')}`:'\n\nAlles juist!')).slice(0,3900),
+    tags:[r.pct>=50?'white_check_mark':'x'], priority:3};
+  const q=store.get('outbox',[]); q.push(msg); store.set('outbox',q);
+}
+
+/* ===== Schermen ===== */
+const app=document.getElementById('app');
+function render(){
+  if(!S || !S.questions) return renderStart();
+  if(S.finished) return S.reviewing ? renderReview() : renderResult();
+  renderQuestion();
+}
+function renderStart(){
+  const hist=store.get('hist',[]), n=Object.values(QUOTA).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<div class="card">
+    <h2>Proefexamen</h2>
+    <p class="muted">Leerstof: thema 1 “Biologische feedback” (homeostase, positieve en negatieve feedback, waterhuishouding) en thema 2 “Chemische reacties” (chemische verschijnselen, formules, analyse en synthese, reactievergelijkingen).</p>
+    <ul class="topics">${Object.keys(QUOTA).map(t=>`<li>${TOPICS[t]}: ${QUOTA[t]} vragen</li>`).join('')}</ul>
+    <p class="small muted">${n} vragen, geen tijdslimiet. Net zoals op je examen krijg je bij elke vraag een <b>bron</b> (tekst, tabel, modelvoorstelling of stappenplan): gebruik die om te antwoorden. Elk proefexamen heeft andere vragen. Je mag terugbladeren tot je indient.<br>
+    Krijg je een vraag over iets dat je <b>niet moest kennen</b>? Kies dan “Niet van toepassing”. Die vraag telt niet mee voor je score.</p>
+    <div class="row"><span></span><button class="pri" id="go">Start proefexamen</button></div>
+    ${hist.length?`<div class="hist"><b>Vorige pogingen</b><table class="tbl">${hist.slice(-8).reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString('nl-BE')} ${new Date(h.d).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</td><td>${h.s}/${h.n} (${h.p}%)${h.v?` · ${h.v} n.v.t.`:''}</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+  document.getElementById('go').onclick=()=>{ S={questions:buildExam(), answers:[], cur:0, start:Date.now(), finished:false}; save(); render(); };
+}
+function renderQuestion(){
+  const n=S.questions.length, i=S.cur, q=S.questions[i], a=S.answers[i];
+  const answered=S.answers.filter(isAnswered).length;
+  const body = q.type==='mc'
+    ? `<div class="choices">${q.choices.map((c,k)=>`<button class="choice ${a===k?'sel':''}" data-k="${k}"><span class="k">${'ABCDE'[k]}</span><span>${c}</span></button>`).join('')}</div>`
+    : `<div class="numrow"><input type="text" inputmode="decimal" id="inp" placeholder="antwoord" value="${isAnswered(a)&&a!==NVT?esc(a):''}" autocomplete="off"><b>${q.unit}</b></div><div class="hint">Typ alleen het getal.</div>`;
+  app.innerHTML=`<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   <div class="card">
+    <span class="tag">${TOPICS[q.topic]}</span>
+    <div class="muted small">Vraag ${i+1} van ${n}</div>
+    <div class="qtext">${q.text}</div>${q.svg||''}${body}
+    <button class="nvtbtn ${a===NVT?'sel':''}" id="nvt">${a===NVT?'✓ ':''}Niet van toepassing: dit moest ik niet kennen (telt niet mee)</button>
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Vorige</button>
+      ${i<n-1?`<button class="pri" id="next">Volgende →</button>`:`<button class="pri" id="done">Indienen</button>`}</div>
+    <div class="dots">${S.questions.map((_,k)=>`<button data-go="${k}" class="${S.answers[k]===NVT?'nv':isAnswered(S.answers[k])?'dans':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+   </div>`;
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ S.answers[i]=+b.dataset.k; save(); renderQuestion(); });
+  const inp=document.getElementById('inp');
+  if(inp){ inp.oninput=()=>{ S.answers[i]=inp.value; save(); document.querySelector(`[data-go="${i}"]`).classList.toggle('dans',isAnswered(inp.value)); };
+           inp.onkeydown=e=>{ if(e.key==='Enter') (document.getElementById('next')||document.getElementById('done')).click(); };
+           if(matchMedia('(pointer:fine)').matches) inp.focus(); }
+  document.getElementById('nvt').onclick=()=>{ S.answers[i]= S.answers[i]===NVT ? null : NVT; save(); renderQuestion(); };
+  const go=k=>{ S.cur=k; save(); renderQuestion(); window.scrollTo(0,0); };
+  document.getElementById('prev').onclick=()=>go(i-1);
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>go(i+1);
+  const dn=document.getElementById('done'); if(dn) dn.onclick=finish;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function finish(){
+  const n=S.questions.length, open=n-S.questions.filter((_,i)=>isAnswered(S.answers[i])).length;
+  if(open>0 && !confirm(`Je hebt nog ${open} vra${open>1?'gen':'ag'} niet beantwoord. Toch indienen?`)) return;
+  const per={}; Object.keys(TOPICS).forEach(t=>per[t]=[0,0,0]);
+  let score=0, nvt=0;
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT){ nvt++; per[q.topic][2]++; return; }
+    per[q.topic][1]++; if(isCorrect(q,a)){ score++; per[q.topic][0]++; } });
+  const counted=n-nvt, end=Date.now();
+  S.result={score, counted, nvt, pct:counted?Math.round(score/counted*100):0, per, end, min:Math.max(1,Math.round((end-S.start)/60000))};
+  S.finished=true; S.reviewing=false; save();
+  const h=store.get('hist',[]); h.push({d:end,s:score,n:counted,p:S.result.pct,v:nvt}); store.set('hist',h);
+  queueResult(); render(); window.scrollTo(0,0); flushResults();
+}
+function renderResult(){
+  const r=S.result, p=r.pct;
+  const col=p>=50?'var(--ok)':'var(--bad)', bg=p>=50?'var(--okbg)':'var(--badbg)';
+  const msg=!r.counted?'Je hebt alle vragen op “niet van toepassing” gezet.':p>=85?'Uitstekend!':p>=70?'Goed bezig!':p>=50?'Geslaagd, maar er is nog werk.':'Nog even oefenen. Bekijk zeker je fouten.';
+  app.innerHTML=`<div class="card">
+    <div class="score"><div class="ring" style="background:${bg};color:${col}">${r.score}/${r.counted}</div>
+      <div><h2>${p}%</h2><p>${msg}</p><p class="small muted">Duur: ${r.min} min${r.nvt?` · ${r.nvt} vra${r.nvt>1?'gen':'ag'} niet van toepassing (telt niet mee)`:''}</p></div></div>
+    <table class="tbl">${Object.keys(TOPICS).map(t=>`<tr><td>${TOPICS[t]}</td><td>${r.per[t][0]} / ${r.per[t][1]}${r.per[t][2]?` <span class="muted small">(+${r.per[t][2]} n.v.t.)</span>`:''}</td></tr>`).join('')}</table>
+    <div class="row"><button id="new">Nieuw proefexamen</button><button class="pri" id="rev">Bekijk mijn antwoorden</button></div>
+    <p class="small muted" id="sendstate"></p>
+  </div>`;
+  document.getElementById('rev').onclick=()=>{ S.reviewing=true; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+function renderReview(){
+  const r=S.result;
+  app.innerHTML=`<div class="card"><div class="row" style="margin-top:0"><b>Jouw antwoorden · ${r.score}/${r.counted}</b><button id="back">← Uitslag</button></div></div>`+
+   S.questions.map((q,i)=>{ const a=S.answers[i], nv=a===NVT, ok=!nv&&isCorrect(q,a);
+     const cls=nv?'nv':ok?'ok':'bad', verd=nv?'Niet van toepassing (telt niet mee)':ok?'✓ Juist':'✗ Fout';
+     return `<div class="card rev ${cls}"><span class="tag">${TOPICS[q.topic]}</span>
+       <div class="verd">Vraag ${i+1} · ${verd}</div>
+       <div class="qtext">${q.text}</div>${q.svg||''}
+       <div class="ans mine"><b>Jouw antwoord:</b> ${fmtAnswer(q,a)}</div>
+       ${ok?'':`<div class="ans right"><b>Juist antwoord:</b> ${fmtCorrect(q)}</div>`}
+       <div class="uitleg">${q.uitleg}</div></div>`; }).join('')+
+   `<div class="row"><button id="back2">← Uitslag</button><button class="pri" id="new">Nieuw proefexamen</button></div>`;
+  const back=()=>{ S.reviewing=false; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('back').onclick=back; document.getElementById('back2').onclick=back;
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+render();
+flushResults();
+</script>
+</body>
+</html>
